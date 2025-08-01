@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第6课：含括号的方程</title>
+  <style>
+    @media print {
+      @page {
+        size: A4;
+        margin: 2cm;
+      }
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: white;
+      margin: 0 auto 20px;
+      padding: 30mm 25mm;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    .logo {
+      position: absolute;
+      top: 20mm;
+      right: 25mm;
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg,
+          #667eea 0%,
+          #764ba2 25%,
+          #f093fb 50%,
+          #f5576c 75%,
+          #4facfe 100%);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo-text-en {
+      font-family: 'Georgia', serif;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      margin-bottom: 4px;
+    }
+
+    .logo-text-cn {
+      font-family: 'SimSun', '宋体', serif;
+      font-size: 16px;
+      font-weight: bold;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      line-height: 1;
+    }
+
+    .logo-text-en {
+      font-family: "Georgia", serif;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      margin-bottom: 4px;
+    }
+
+    .logo-text-cn {
+      font-family: "SimSun", "宋体", serif;
+      font-size: 16px;
+      font-weight: bold;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      line-height: 1;
+    }
+
+    .copyright {
+      position: absolute;
+      bottom: 15mm;
+      right: 25mm;
+      font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+      font-size: 11px;
+      color: #555;
+      text-align: right;
+      line-height: 1.3;
+      font-weight: 500;
+    }
+
+    .copyright-symbol {
+      font-size: 7px;
+      vertical-align: super;
+      margin-left: 1px;
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 36px;
+      margin-bottom: 30px;
+      border-bottom: 4px solid #fd79a8;
+      padding-bottom: 15px;
+    }
+
+    h2 {
+      color: #e74c3c;
+      font-size: 24px;
+      margin: 30px 0 15px 0;
+    }
+
+    .concept-box {
+      background: linear-gradient(135deg, #fd79a8, #e84393);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px 0;
+      font-size: 18px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .example-box {
+      background: #f8f9fa;
+      border: 2px solid #fd79a8;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      font-size: 16px;
+    }
+
+    .math-expression {
+      font-size: 28px;
+      text-align: center;
+      color: #2d3436;
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+      border: 2px dashed #fd79a8;
+    }
+
+    .step-box {
+      background: #fff5f5;
+      border-left: 6px solid #ff7675;
+      padding: 15px;
+      margin: 15px 0;
+    }
+
+    .step-number {
+      background: #ff7675;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .illustration {
+      text-align: center;
+      font-size: 40px;
+      margin: 20px 0;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 15px;
+    }
+
+    .visual-box {
+      background: linear-gradient(135deg, #fab1a0, #e17055);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .practice-box {
+      background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px 0;
+    }
+
+    .tip-box {
+      background: linear-gradient(135deg, #55efc4, #00b894);
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+      text-align: center;
+    }
+
+    .bracket-visual {
+      font-size: 32px;
+      text-align: center;
+      margin: 20px 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+      border-radius: 15px;
+      color: #2d3436;
+    }
+
+    .warning-box {
+      background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+      color: #2d3436;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+      border: 2px solid #e17055;
+    }
+
+    .navigation {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .nav-button {
+      display: inline-block;
+      padding: 12px 25px;
+      margin: 0 10px;
+      background: #fd79a8;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .nav-button:hover {
+      background: #e84393;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="logo">
+      <div class="logo-text-en">onlysnow</div>
+      <div class="logo-text-cn">墨羽书画</div>
+    </div>
+
+    <h1>🔲 第6课：含括号的方程</h1>
+
+    <div class="concept-box">
+      <h2>🎯 学习目标</h2>
+      <p>今天我们要学会解像 <strong>2(x + 3) = 14</strong> 这样含括号的方程！</p>
+    </div>
+
+    <h2>🎪 超市购物的故事</h2>
+    <div class="example-box">
+      <p><strong>小明和妈妈去超市</strong></p>
+      <p>小明买了 x 支铅笔，妈妈又买了3支铅笔。他们总共买了 (x + 3) 支铅笔。如果每支铅笔2元，总共花了14元，小明买了几支铅笔？</p>
+      <div class="visual-box">
+        <div style="margin: 20px 0;">
+          ✏️✏️ × (x支 + 3支) = 14元
+        </div>
+        <p>每支2元 × 总支数 = 总金额</p>
+      </div>
+      <div class="math-expression">
+        2(x + 3) = 14
+      </div>
+    </div>
+
+    <h2>🔍 理解括号的作用</h2>
+    <div class="concept-box">
+      <p><strong>2(x + 3) = 14</strong> 的意思是：</p>
+      <ul>
+        <li>括号里的 (x + 3) 是一个整体</li>
+        <li>这个整体被乘以 2</li>
+        <li>结果等于 14</li>
+        <li>我们要先处理括号！</li>
+      </ul>
+    </div>
+
+    <div class="bracket-visual">
+      2 × (x + 3) = 14<br>
+      ↓<br>
+      2 × □ = 14
+    </div>
+
+    <h2>⚖️ 解方程的步骤</h2>
+
+    <div class="step-box">
+      <span class="step-number">1</span>
+      <strong>观察方程：</strong> 2(x + 3) = 14
+    </div>
+
+    <div class="step-box">
+      <span class="step-number">2</span>
+      <strong>把括号当作一个整体：</strong>设 (x + 3) = y
+      <div class="math-expression">
+        2y = 14
+      </div>
+    </div>
+
+    <div class="step-box">
+      <span class="step-number">3</span>
+      <strong>解这个简单方程：</strong>两边除以 2
+      <div class="math-expression">
+        y = 7
+      </div>
+    </div>
+
+    <div class="step-box">
+      <span class="step-number">4</span>
+      <strong>回到原来的含义：</strong> (x + 3) = 7
+      <div class="math-expression">
+        x + 3 = 7
+      </div>
+    </div>
+
+    <div class="step-box">
+      <span class="step-number">5</span>
+      <strong>解这个加法方程：</strong>两边减去 3
+      <div class="math-expression">
+        x = 4
+      </div>
+    </div>
+
+    <div class="step-box">
+      <span class="step-number">6</span>
+      <strong>验证：</strong>把 x = 4 代入原方程
+      <div class="math-expression">
+        2(4 + 3) = 2 × 7 = 14 ✅
+      </div>
+    </div>
+
+    <div class="tip-box">
+      💡 <strong>记住：</strong>先解外层，再解括号里面！
+    </div>
+
+    <h2>🎨 另一种方法：分配律</h2>
+    <div class="visual-box">
+      <h3>展开括号：</h3>
+      <div class="bracket-visual">
+        2(x + 3) = 14<br>
+        ↓ 分配<br>
+        2x + 6 = 14
+      </div>
+      <p>然后按照普通方程来解</p>
+    </div>
+
+    <div class="warning-box">
+      <strong>⚠️ 注意：</strong>对于8-12岁的同学，建议用第一种方法（把括号当整体），更容易理解！
+    </div>
+
+    <h2>🎮 练习时间</h2>
+    <div class="practice-box">
+      <h3>练习题1：</h3>
+      <div class="math-expression">
+        3(x + 2) = 15
+      </div>
+      <p><strong>解答步骤：</strong></p>
+      <p>① 设 (x + 2) = y，得到 3y = 15</p>
+      <p>② 解得 y = 5</p>
+      <p>③ 所以 x + 2 = 5</p>
+      <p>④ 解得 x = 3</p>
+      <p>⑤ 验证：3(3 + 2) = 3 × 5 = 15 ✅</p>
+    </div>
+
+    <div class="practice-box">
+      <h3>练习题2：</h3>
+      <div class="math-expression">
+        4(x - 1) = 12
+      </div>
+      <p><strong>你来试试：</strong></p>
+      <p>① 设 (x - 1) = ___，得到 4___ = 12</p>
+      <p>② 解得 ___ = 3</p>
+      <p>③ 所以 x - 1 = ___</p>
+      <p>④ 解得 x = ___</p>
+    </div>
+
+    <div class="practice-box">
+      <h3>练习题3：</h3>
+      <div class="math-expression">
+        5(x + 4) = 25
+      </div>
+      <p><strong>挑战题：</strong>你能自己完整地解这道题吗？</p>
+    </div>
+
+    <h2>🧠 解题小窍门</h2>
+    <div class="example-box">
+      <div style="text-align: center; font-size: 20px; margin: 20px 0;">
+        <div>🎯 看到括号 → 先当整体</div>
+        <div>⚖️ 解外层方程 → 找到括号的值</div>
+        <div>🔍 解括号内部 → 找到 x 的值</div>
+        <div>✅ 验证答案 → 代入原方程</div>
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <h2>🌟 课堂小结</h2>
+      <ul>
+        <li>🎯 括号要当作一个整体来看</li>
+        <li>⚖️ 先解外层，再解内层</li>
+        <li>🔍 分步骤，不要急</li>
+        <li>✅ 验证很重要</li>
+      </ul>
+    </div>
+
+    <div class="navigation">
+      <a href="lesson5.html" class="nav-button">⬅️ 上一课</a>
+      <a href="index.html" class="nav-button">🏠 返回目录</a>
+      <a href="exercise.html" class="nav-button">➡️ 下一课</a>
+    </div>
+
+    <div class="copyright">
+      © 2025 onlysnow<span class="copyright-symbol">®</span><br>
+      墨羽书画<span class="copyright-symbol">®</span><br>
+      &lt;1257381502@qq.com&gt;
+    </div>
+  </div>
+</body>
+
+</html>

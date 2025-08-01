@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第1课：什么是方程？</title>
+  <style>
+    @media print {
+      @page {
+        size: A4;
+        margin: 2cm;
+      }
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: white;
+      margin: 0 auto 20px;
+      padding: 30mm 25mm;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    .logo {
+      position: absolute;
+      top: 20mm;
+      right: 25mm;
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg,
+          #667eea 0%,
+          #764ba2 25%,
+          #f093fb 50%,
+          #f5576c 75%,
+          #4facfe 100%);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo-text-en {
+      font-family: 'Georgia', serif;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      margin-bottom: 4px;
+    }
+
+    .logo-text-cn {
+      font-family: 'SimSun', '宋体', serif;
+      font-size: 16px;
+      font-weight: bold;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      line-height: 1;
+    }
+
+    .copyright {
+      position: absolute;
+      bottom: 15mm;
+      right: 25mm;
+      font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+      font-size: 11px;
+      color: #555;
+      text-align: right;
+      line-height: 1.3;
+      font-weight: 500;
+    }
+
+    .copyright-symbol {
+      font-size: 7px;
+      vertical-align: super;
+      margin-left: 1px;
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 36px;
+      margin-bottom: 30px;
+      border-bottom: 4px solid #3498db;
+      padding-bottom: 15px;
+    }
+
+    h2 {
+      color: #e74c3c;
+      font-size: 24px;
+      margin: 30px 0 15px 0;
+    }
+
+    .concept-box {
+      background: linear-gradient(135deg, #74b9ff, #0984e3);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px 0;
+      font-size: 18px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .example-box {
+      background: #fff3cd;
+      border: 2px solid #ffeaa7;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      font-size: 16px;
+    }
+
+    .math-expression {
+      font-size: 28px;
+      text-align: center;
+      color: #2d3436;
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+      border: 2px dashed #6c5ce7;
+    }
+
+    .story-box {
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px 0;
+      border-left: 6px solid #e17055;
+    }
+
+    .illustration {
+      text-align: center;
+      font-size: 60px;
+      margin: 20px 0;
+      padding: 20px;
+      background: #f1f2f6;
+      border-radius: 15px;
+    }
+
+    .navigation {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .nav-button {
+      display: inline-block;
+      padding: 12px 25px;
+      margin: 0 10px;
+      background: #74b9ff;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .nav-button:hover {
+      background: #0984e3;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="logo">
+      <div class="logo-text-en">onlysnow</div>
+      <div class="logo-text-cn">墨羽书画</div>
+    </div>
+
+    <h1>🔍 第1课：什么是方程？</h1>
+
+    <div class="story-box">
+      <h2>🎪 小故事时间</h2>
+      <p><strong>小明在游乐园</strong></p>
+      <p>小明去游乐园玩，他带了一些钱。买了一个冰淇淋花了5元，现在他还剩下8元。你能猜出小明原来带了多少钱吗？</p>
+    </div>
+
+    <div class="concept-box">
+      <h2>💡 什么是方程？</h2>
+      <p>方程就像一个<strong>数学谜题</strong>！它告诉我们一个等式，但是其中有一个数字我们不知道，用字母来代替（通常用 x）。我们的任务就是找出这个神秘数字！</p>
+    </div>
+
+    <h2>🎯 让我们看个例子</h2>
+    <div class="example-box">
+      <p>回到小明的故事：</p>
+      <div class="math-expression">
+        x - 5 = 8
+      </div>
+      <p><strong>解释：</strong></p>
+      <ul>
+        <li><strong>x</strong> = 小明原来的钱</li>
+        <li><strong>5</strong> = 买冰淇淋花的钱</li>
+        <li><strong>8</strong> = 剩下的钱</li>
+      </ul>
+    </div>
+
+    <div class="illustration">
+      🎯 x 💰 - 5 💰 = 8 💰
+    </div>
+
+    <h2>🌟 方程的特点</h2>
+    <div class="example-box">
+      <ul>
+        <li>📍 有一个<strong>等号</strong>（=）</li>
+        <li>🔤 有一个<strong>未知数</strong>（通常用 x 表示）</li>
+        <li>🎯 我们要<strong>找出</strong>未知数的值</li>
+        <li>⚖️ 等号两边要<strong>相等</strong></li>
+      </ul>
+    </div>
+
+    <h2>🎮 试试看</h2>
+    <div class="story-box">
+      <p><strong>游戏时间：</strong>下面哪些是方程？</p>
+      <div class="math-expression">
+        ① x + 3 = 7 ✅<br>
+        ② 5 + 2 = 7 ❌（没有未知数）<br>
+        ③ y - 4 = 6 ✅<br>
+        ④ 3 × 2 ❌（没有等号）
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <h2>🎉 恭喜你！</h2>
+      <p>现在你已经认识了方程！下一课我们将学习如何解简单的加法方程。准备好了吗？</p>
+    </div>
+
+    <div class="navigation">
+      <a href="index.html" class="nav-button">🏠 返回目录</a>
+      <a href="lesson2.html" class="nav-button">➡️ 下一课</a>
+    </div>
+
+    <div class="copyright">
+      © 2025 onlysnow<span class="copyright-symbol">®</span><br>
+      墨羽书画<span class="copyright-symbol">®</span><br>
+      &lt;1257381502@qq.com&gt;
+    </div>
+  </div>
+</body>
+
+</html>

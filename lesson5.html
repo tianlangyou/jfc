@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第5课：除法方程学习</title>
+  <style>
+    @media print {
+      @page {
+        size: A4;
+        margin: 2cm;
+      }
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: white;
+      margin: 0 auto 20px;
+      padding: 30mm 25mm;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    .logo {
+      position: absolute;
+      top: 20mm;
+      right: 25mm;
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg,
+          #667eea 0%,
+          #764ba2 25%,
+          #f093fb 50%,
+          #f5576c 75%,
+          #4facfe 100%);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo-text-en {
+      font-family: 'Georgia', serif;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      margin-bottom: 4px;
+    }
+
+    .logo-text-cn {
+      font-family: 'SimSun', '宋体', serif;
+      font-size: 16px;
+      font-weight: bold;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      line-height: 1;
+    }
+
+    .logo-text-en {
+      font-family: "Georgia", serif;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      margin-bottom: 4px;
+    }
+
+    .logo-text-cn {
+      font-family: "SimSun", "宋体", serif;
+      font-size: 16px;
+      font-weight: bold;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      line-height: 1;
+    }
+
+    .copyright {
+      position: absolute;
+      bottom: 15mm;
+      right: 25mm;
+      font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+      font-size: 11px;
+      color: #555;
+      text-align: right;
+      line-height: 1.3;
+      font-weight: 500;
+    }
+
+    .copyright-symbol {
+      font-size: 7px;
+      vertical-align: super;
+      margin-left: 1px;
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 36px;
+      margin-bottom: 30px;
+      border-bottom: 4px solid #00cec9;
+      padding-bottom: 15px;
+    }
+
+    h2 {
+      color: #e74c3c;
+      font-size: 24px;
+      margin: 30px 0 15px 0;
+    }
+
+    .concept-box {
+      background: linear-gradient(135deg, #00cec9, #00b894);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px 0;
+      font-size: 18px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .example-box {
+      background: #f8f9fa;
+      border: 2px solid #00cec9;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      font-size: 16px;
+    }
+
+    .math-expression {
+      font-size: 28px;
+      text-align: center;
+      color: #2d3436;
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+      border: 2px dashed #00cec9;
+    }
+
+    .step-box {
+      background: #e3f2fd;
+      border-left: 6px solid #2196f3;
+      padding: 15px;
+      margin: 15px 0;
+    }
+
+    .step-number {
+      background: #2196f3;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .illustration {
+      text-align: center;
+      font-size: 40px;
+      margin: 20px 0;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 15px;
+    }
+
+    .visual-box {
+      background: linear-gradient(135deg, #81ecec, #00cec9);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .practice-box {
+      background: linear-gradient(135deg, #fd79a8, #e84393);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px 0;
+    }
+
+    .tip-box {
+      background: linear-gradient(135deg, #55efc4, #00b894);
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+      text-align: center;
+    }
+
+    .fraction-visual {
+      font-size: 48px;
+      text-align: center;
+      margin: 20px 0;
+      padding: 20px;
+      background: #f1f2f6;
+      border-radius: 15px;
+    }
+
+    .summary-box {
+      background: linear-gradient(135deg, #fdcb6e, #e17055);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px 0;
+    }
+
+    .navigation {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .nav-button {
+      display: inline-block;
+      padding: 12px 25px;
+      margin: 0 10px;
+      background: #00cec9;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .nav-button:hover {
+      background: #00b894;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="logo">
+      <div class="logo-text-en">onlysnow</div>
+      <div class="logo-text-cn">墨羽书画</div>
+    </div>
+
+    <h1>➗ 第5课：除法方程学习</h1>
+
+    <div class="concept-box">
+      <h2>🎯 学习目标</h2>
+      <p>今天我们要学会解像 <strong>x ÷ 3 = 4</strong> 这样的除法方程！</p>
+    </div>
+
+    <h2>🎪 分蛋糕的故事</h2>
+    <div class="example-box">
+      <p><strong>小华的生日蛋糕</strong></p>
+      <p>小华把一个蛋糕平均分成3块，每块重4克。这个蛋糕原来有多重呢？</p>
+      <div class="visual-box">
+        <div class="fraction-visual">
+          🍰 ÷ 3 = 🍰🍰🍰🍰
+        </div>
+        <p>蛋糕总重 ÷ 3块 = 每块4克</p>
+      </div>
+      <div class="math-expression">
+        x ÷ 3 = 4
+      </div>
+    </div>
+
+    <h2>🔍 理解除法方程</h2>
+    <div class="concept-box">
+      <p><strong>x ÷ 3 = 4</strong> 的意思是：</p>
+      <ul>
+        <li>有一个数除以3等于4</li>
+        <li>这个数是多少？</li>
+        <li>想想：什么数除以3等于4？</li>
+      </ul>
+    </div>
+
+    <h2>⚖️ 天平解法：用乘法</h2>
+
+    <div class="step-box">
+      <span class="step-number">1</span>
+      <strong>观察方程：</strong> x ÷ 3 = 4
+    </div>
+
+    <div class="step-box">
+      <span class="step-number">2</span>
+      <strong>想一想：</strong>x 被除以了3，要让 x 单独出现，我们要用乘法
+    </div>
+
+    <div class="step-box">
+      <span class="step-number">3</span>
+      <strong>施魔法：</strong>两边同时乘以 3
+      <div class="math-expression">
+        (x ÷ 3) × 3 = 4 × 3
+      </div>
+    </div>
+
+    <div class="step-box">
+      <span class="step-number">4</span>
+      <strong>化简：</strong>
+      <div class="math-expression">
+        x = 12
+      </div>
+    </div>
+
+    <div class="step-box">
+      <span class="step-number">5</span>
+      <strong>验证：</strong>把 x = 12 代入原方程
+      <div class="math-expression">
+        12 ÷ 3 = 4 ✅
+      </div>
+    </div>
+
+    <div class="tip-box">
+      💡 <strong>记住：</strong>除法方程用乘法解！
+    </div>
+
+    <h2>🎨 可视化理解</h2>
+    <div class="visual-box">
+      <h3>把12个糖果平均分成3份：</h3>
+      <div style="display: flex; justify-content: space-around; margin: 20px 0;">
+        <div>🍭🍭🍭🍭</div>
+        <div>🍭🍭🍭🍭</div>
+        <div>🍭🍭🍭🍭</div>
+      </div>
+      <p>每份4个，验证：12 ÷ 3 = 4 ✅</p>
+    </div>
+
+    <h2>🎮 练习时间</h2>
+    <div class="practice-box">
+      <h3>练习题1：</h3>
+      <div class="math-expression">
+        x ÷ 2 = 6
+      </div>
+      <p><strong>解答步骤：</strong></p>
+      <p>① 两边同时乘以 2</p>
+      <p>② (x ÷ 2) × 2 = 6 × 2</p>
+      <p>③ x = 12</p>
+      <p>④ 验证：12 ÷ 2 = 6 ✅</p>
+    </div>
+
+    <div class="practice-box">
+      <h3>练习题2：</h3>
+      <div class="math-expression">
+        x ÷ 5 = 3
+      </div>
+      <p><strong>你来试试：</strong></p>
+      <p>① 两边同时乘以 ___</p>
+      <p>② x = ___</p>
+      <p>③ 验证：___ ÷ 5 = 3</p>
+    </div>
+
+    <div class="practice-box">
+      <h3>练习题3：</h3>
+      <div class="math-expression">
+        x ÷ 4 = 7
+      </div>
+      <p><strong>挑战题：</strong>你能自己完整地解这道题吗？</p>
+    </div>
+
+    <h2>🧠 四种方程类型总结</h2>
+    <div class="summary-box">
+      <div style="text-align: center; font-size: 18px; margin: 20px 0;">
+        <div>🟢 x + □ = ○ → x = ○ - □ (加法用减法解)</div>
+        <div>🔴 x - □ = ○ → x = ○ + □ (减法用加法解)</div>
+        <div>🟣 □x = ○ → x = ○ ÷ □ (乘法用除法解)</div>
+        <div>🔵 x ÷ □ = ○ → x = ○ × □ (除法用乘法解)</div>
+      </div>
+    </div>
+
+    <h2>🎯 快速判断法</h2>
+    <div class="example-box">
+      <p><strong>看到方程，立刻知道怎么解：</strong></p>
+      <ul>
+        <li>🎪 看 x 和什么数在做运算</li>
+        <li>🔄 用相反的运算来解</li>
+        <li>⚖️ 两边同时进行相同操作</li>
+        <li>✅ 最后验证答案</li>
+      </ul>
+    </div>
+
+    <div class="concept-box">
+      <h2>🌟 课堂小结</h2>
+      <ul>
+        <li>🎯 除法方程用乘法来解</li>
+        <li>⚖️ 两边同时乘以同一个数</li>
+        <li>🎨 可以用分组的反向思考</li>
+        <li>🔄 四则运算两两相对</li>
+      </ul>
+    </div>
+
+    <div class="navigation">
+      <a href="lesson4.html" class="nav-button">⬅️ 上一课</a>
+      <a href="index.html" class="nav-button">🏠 返回目录</a>
+      <a href="lesson6.html" class="nav-button">➡️ 下一课</a>
+    </div>
+
+    <div class="copyright">
+      © 2025 onlysnow<span class="copyright-symbol">®</span><br>
+      墨羽书画<span class="copyright-symbol">®</span><br>
+      &lt;1257381502@qq.com&gt;
+    </div>
+  </div>
+</body>
+
+</html>

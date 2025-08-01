@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第8课：答案与解析</title>
+  <style>
+    @media print {
+      @page {
+        size: A4;
+        margin: 2cm;
+      }
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+      background: #f9f9f9;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: white;
+      margin: 0 auto 20px;
+      padding: 30mm 25mm;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    .logo {
+      position: absolute;
+      top: 20mm;
+      right: 25mm;
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg,
+          #667eea 0%,
+          #764ba2 25%,
+          #f093fb 50%,
+          #f5576c 75%,
+          #4facfe 100%);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo-text-en {
+      font-family: 'Georgia', serif;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      margin-bottom: 4px;
+    }
+
+    .logo-text-cn {
+      font-family: 'SimSun', '宋体', serif;
+      font-size: 16px;
+      font-weight: bold;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      line-height: 1;
+    }
+
+    .logo-text-en {
+      font-family: "Georgia", serif;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      margin-bottom: 4px;
+    }
+
+    .logo-text-cn {
+      font-family: "SimSun", "宋体", serif;
+      font-size: 16px;
+      font-weight: bold;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      line-height: 1;
+    }
+
+    .copyright {
+      position: absolute;
+      bottom: 15mm;
+      right: 25mm;
+      font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+      font-size: 11px;
+      color: #555;
+      text-align: right;
+      line-height: 1.3;
+      font-weight: 500;
+    }
+
+    .copyright-symbol {
+      font-size: 7px;
+      vertical-align: super;
+      margin-left: 1px;
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 36px;
+      margin-bottom: 30px;
+      border-bottom: 4px solid #00b894;
+      padding-bottom: 15px;
+    }
+
+    h2 {
+      color: #e74c3c;
+      font-size: 24px;
+      margin: 30px 0 15px 0;
+    }
+
+    .concept-box {
+      background: linear-gradient(135deg, #00b894, #00a085);
+      color: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px 0;
+      font-size: 18px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .answer-section {
+      background: #f8f9fa;
+      border: 2px solid #ddd;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 25px 0;
+      font-size: 16px;
+    }
+
+    .answer-section h3 {
+      color: white;
+      font-size: 20px;
+      margin: -20px -20px 20px -20px;
+      padding: 15px 20px;
+      border-radius: 13px 13px 0 0;
+      text-align: center;
+    }
+
+    .basic-answers h3 {
+      background: linear-gradient(90deg, #00b894, #55efc4);
+    }
+
+    .medium-answers h3 {
+      background: linear-gradient(90deg, #fdcb6e, #e17055);
+    }
+
+    .hard-answers h3 {
+      background: linear-gradient(90deg, #fd79a8, #e84393);
+    }
+
+    .story-answers h3 {
+      background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+    }
+
+    .solution {
+      background: white;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 15px 0;
+    }
+
+    .problem-number {
+      background: #74b9ff;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    .solution-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .math-expression {
+      font-size: 20px;
+      color: #2d3436;
+      text-align: center;
+      background: #f1f2f6;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+      border: 2px dashed #74b9ff;
+    }
+
+    .step {
+      margin: 8px 0;
+      padding: 8px 12px;
+      background: #f8f9fa;
+      border-left: 4px solid #00b894;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .final-answer {
+      background: linear-gradient(135deg, #55efc4, #00b894);
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    .verification {
+      background: #e8f5e8;
+      border: 2px solid #00b894;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+      text-align: center;
+    }
+
+    .story-solution {
+      background: #fff3e0;
+      border: 2px solid #fdcb6e;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+    }
+
+    .tip-box {
+      background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+      text-align: center;
+    }
+
+    .navigation {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .nav-button {
+      display: inline-block;
+      padding: 12px 25px;
+      margin: 0 10px;
+      background: #00b894;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .nav-button:hover {
+      background: #00a085;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <div class="logo">
+      <div class="logo-text-en">onlysnow</div>
+      <div class="logo-text-cn">墨羽书画</div>
+    </div>
+
+    <h1>📖 第8课：答案与解析</h1>
+
+    <div class="concept-box">
+      <h2>📚 学习说明</h2>
+      <p>这里是所有练习题的详细解答。如果你做错了题目，不要气馁！仔细看解题步骤，理解每一步的原理。💪</p>
+    </div>
+
+    <!-- 基础题答案 -->
+    <div class="answer-section basic-answers">
+      <h3>🌟 基础练习答案</h3>
+
+      <div class="solution">
+        <div class="solution-header">
+          <div class="problem-number">1</div>
+          <div class="math-expression">x + 5 = 12</div>
+        </div>
+        <div class="step">步骤1：两边同时减去 5</div>
+        <div class="step">x + 5 - 5 = 12 - 5</div>
+        <div class="step">x = 7</div>
+        <div class="final-answer">答案：x = 7</div>
+        <div class="verification">验证：7 + 5 = 12 ✅</div>
+      </div>
+
+      <div class="solution">
+        <div class="solution-header">
+          <div class="problem-number">2</div>
+          <div class="math-expression">x - 3 = 8</div>
+        </div>
+        <div class="step">步骤1：两边同时加上 3</div>
+        <div class="step">x - 3 + 3 = 8 + 3</div>
+        <div class="step">x = 11</div>
+        <div class="final-answer">答案：x = 11</div>
+        <div class="verification">验证：11 - 3 = 8 ✅</div>
+      </div>
+
+      <div class="solution">
+        <div class="solution-header">
+          <div class="problem-number">3</div>
+          <div class="math-expression">4x = 20</div>
+        </div>
+        <div class="step">步骤1：两边同时除以 4</div>
+        <div class="step">4x ÷ 4 = 20 ÷ 4</div>
+        <div class="step">x = 5</div>
+        <div class="final-answer">答案：x = 5</div>
+        <div class="verification">验证：4 × 5 = 20 ✅</div>
+      </div>
+
+      <div class="solution">
+        <div class="solution-header">
+          <div class="problem-number">4</div>
+          <div class="math-expression">x ÷ 3 = 6</div>
+        </div>
+        <div class="step">步骤1：两边同时乘以 3</div>
+        <div class="step">(x ÷ 3) × 3 = 6 × 3</div>
+        <div class="step">x = 18</div>
+        <div class="final-answer">答案：x = 18</div>
+        <div class="verification">验证：18 ÷ 3 = 6 ✅</div>
+      </div>
+
+      <div class="solution">
+        <div class="solution-header">
+          <div class="problem-number">5</div>
+          <div class="math-expression">x + 7 = 15</div>
+        </div>
+        <div class="step">步骤1：两边同时减去 7</div>
+        <div class="step">x + 7 - 7 = 15 - 7</div>
+        <div class="step">x = 8</div>
+        <div class="final-answer">答案：x = 8</div>
+        <div class="verification">验证：8 + 7 = 15 ✅</div>
+      </div>
+    </div>
+
+    <!-- 进阶题答案 -->
+    <div class="answer-section medium-answers">
+      <h3>🔥 进阶练习答案</h3>
+
+      <div class="solution">
+        <div class="solution-header">
+          <div class="problem-number">6</div>
+          <div class="math-expression">2x = 16</div>
+        </div>
+        <div class="step">步骤1：两边同时除以 2</div>
+        <div class="step">2x ÷ 2 = 16 ÷ 2</div>
+        <div class="step">x = 8</div>
+        <div class="final-answer">答案：x = 8</div>
+        <div class="verification">验证：2 × 8 = 16 ✅</div>
+      </div>
+
+      <div class="solution">
+        <div class="solution-header">
+          <div class="problem-number">7</div>
+          <div class="math-expression">x - 9 = 4</div>
+        </div>
+        <div class="step">步骤1：两边同时加上 9</div>
+        <div class="step">x - 9 + 9 = 4 + 9</div>
+        <div class="step">x = 13</div>
+        <div class="final-answer">答案：x = 13</div>
+        <div class="verification">验证：13 - 9 = 4 ✅</div>
+      </div>
+
+      <div class="solution">
+        <div class="solution-header">
+          <div class="problem-number">8</div>
+          <div class="math-expression">x ÷ 5 = 4</div>
+        </div>
+        <div class="step">步骤1：两边同时乘以 5</div>
+        <div class="step">(x ÷ 5) × 5 = 4 × 5</div>
+        <div class="step">x = 20</div>
+        <div class="final-answer">答案：x = 20</div>
+        <div class="verification">验证：20 ÷ 5 = 4 ✅</div>
+      </div>
+
+      <div class="solution">
+        <div class="solution-header">
+          <div class="problem-number">9</div>
+          <div class="math-expression">6x = 42</div>
+        </div>
+        <div class="step">步骤1：两边同时除以 6</div>
+        <div class="step">6x ÷ 6 = 42 ÷ 6</div>
+        <div class="step">x = 7</div>
+        <div class="final-answer">答案：x = 7</div>
+        <div class="verification">验证：6 × 7 = 42 ✅</div>
+      </div>
+
+      <div class="solution">
+        <div class="solution-header">
+          <div class="problem-number">10</div>
+          <div class="math-expression">x + 12 = 20</div>
+        </div>
+        <div class="step">步骤1：两边同时减去 12</div>
+        <div class="step">x + 12 - 12 = 20 - 12</div>
+        <div class="step">x = 8</div>
+        <div class="final-answer">答案：x = 8</div>
+        <div class="verification">验证：8 + 12 = 20 ✅</div>
+      </div>
+    </div>
+
+    <!-- 挑战题答案 -->
+    <div class="answer-section hard-answers">
+      <h3>🚀 挑战练习答案</h3>
+
+      <div class="solution">
+        <div class="solution-header">
+          <div class="problem-number">11</div>
+          <div class="math-expression">3(x + 2) = 18</div>
+        </div>
+        <div class="step">步骤1：两边同时除以 3</div>
+        <div class="step">(x + 2) = 18 ÷ 3 = 6</div>
+        <div class="step">步骤2：解 x + 2 = 6</div>
+        <div class="step">x + 2 - 2 = 6 - 2</div>
+        <div class="step">x = 4</div>
+        <div class="final-answer">答案：x = 4</div>
+        <div class="verification">验证：3(4 + 2) = 3 × 6 = 18 ✅</div>
+      </div>
+
+      <div class="solution">
+        <div class="solution-header">
+          <div class="problem-number">12</div>
+          <div class="math-expression">2(x - 4) = 10</div>
+        </div>
+        <div class="step">步骤1：两边同时除以 2</div>
+        <div class="step">(x - 4) = 10 ÷ 2 = 5</div>
+        <div class="step">步骤2：解 x - 4 = 5</div>
+        <div class="step">x - 4 + 4 = 5 + 4</div>
+        <div class="step">x = 9</div>
+        <div class="final-answer">答案：x = 9</div>
+        <div class="verification">验证：2(9 - 4) = 2 × 5 = 10 ✅</div>
+      </div>
+
+      <div class="solution">
+        <div class="solution-header">
+          <div class="problem-number">13</div>
+          <div class="math-expression">5(x + 3) = 25</div>
+        </div>
+        <div class="step">步骤1：两边同时除以 5</div>
+        <div class="step">(x + 3) = 25 ÷ 5 = 5</div>
+        <div class="step">步骤2：解 x + 3 = 5</div>
+        <div class="step">x + 3 - 3 = 5 - 3</div>
+        <div class="step">x = 2</div>
+        <div class="final-answer">答案：x = 2</div>
+        <div class="verification">验证：5(2 + 3) = 5 × 5 = 25 ✅</div>
+      </div>
+
+      <div class="solution">
+        <div class="solution-header">
+          <div class="problem-number">14</div>
+          <div class="math-expression">4(x - 1) = 20</div>
+        </div>
+        <div class="step">步骤1：两边同时除以 4</div>
+        <div class="step">(x - 1) = 20 ÷ 4 = 5</div>
+        <div class="step">步骤2：解 x - 1 = 5</div>
+        <div class="step">x - 1 + 1 = 5 + 1</div>
+        <div class="step">x = 6</div>
+        <div class="final-answer">答案：x = 6</div>
+        <div class="verification">验证：4(6 - 1) = 4 × 5 = 20 ✅</div>
+      </div>
+    </div>
+
+    <!-- 应用题答案 -->
+    <div class="answer-section story-answers">
+      <h3>📚 应用题答案</h3>
+
+      <div class="story-solution">
+        <div class="solution-header">
+          <div class="problem-number">15</div>
+          <strong>小红的图书</strong>
+        </div>
+        <div class="step">理解题意：原有书数 - 借出书数 = 剩余书数</div>
+        <div class="step">列方程：x - 8 = 15</div>
+        <div class="step">解方程：x - 8 + 8 = 15 + 8</div>
+        <div class="step">x = 23</div>
+        <div class="final-answer">答案：小红原来有23本图书</div>
+        <div class="verification">验证：23 - 8 = 15 ✅</div>
+      </div>
+
+      <div class="story-solution">
+        <div class="solution-header">
+          <div class="problem-number">16</div>
+          <strong>分苹果</strong>
+        </div>
+        <div class="step">理解题意：总苹果数 ÷ 人数 = 每人分到的数量</div>
+        <div class="step">列方程：x ÷ 4 = 6</div>
+        <div class="step">解方程：(x ÷ 4) × 4 = 6 × 4</div>
+        <div class="step">x = 24</div>
+        <div class="final-answer">答案：这袋苹果原来有24个</div>
+        <div class="verification">验证：24 ÷ 4 = 6 ✅</div>
+      </div>
+
+      <div class="story-solution">
+        <div class="solution-header">
+          <div class="problem-number">17</div>
+          <strong>买文具</strong>
+        </div>
+        <div class="step">理解题意：笔的总价 + 本子价格 = 总花费</div>
+        <div class="step">列方程：3x + 5 = 20</div>
+        <div class="step">解方程：3x + 5 - 5 = 20 - 5</div>
+        <div class="step">3x = 15</div>
+        <div class="step">3x ÷ 3 = 15 ÷ 3</div>
+        <div class="step">x = 5</div>
+        <div class="final-answer">答案：小明买了5支笔</div>
+        <div class="verification">验证：3 × 5 + 5 = 15 + 5 = 20 ✅</div>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      🎉 <strong>恭喜你完成了所有练习！</strong>如果还有不懂的地方，可以重新复习相关课程。
+    </div>
+
+    <div class="concept-box">
+      <h2>🏆 学习总结</h2>
+      <p>通过这套教材的学习，你已经掌握了：</p>
+      <ul>
+        <li>🎯 方程的基本概念</li>
+        <li>⚖️ 天平平衡的解题思想</li>
+        <li>🔄 四则运算方程的解法</li>
+        <li>🎪 含括号方程的处理</li>
+        <li>📚 实际问题的数学建模</li>
+      </ul>
+      <p><strong>继续努力，数学的世界还有更多精彩等着你！</strong></p>
+    </div>
+
+    <div class="navigation">
+      <a href="exercise.html" class="nav-button">⬅️ 返回练习</a>
+      <a href="index.html" class="nav-button">🏠 返回目录</a>
+    </div>
+
+    <div class="copyright">
+      © 2025 onlysnow<span class="copyright-symbol">®</span><br>
+      墨羽书画<span class="copyright-symbol">®</span><br>
+      &lt;1257381502@qq.com&gt;
+    </div>
+  </div>
+</body>
+
+</html>
